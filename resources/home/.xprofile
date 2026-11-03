@@ -51,6 +51,7 @@
 		"dbus-run-session /usr/libexec/power-profiles-daemon"
 	  	"dbus-run-session pcmanfm --daemon-mode"
 		"syncthing --no-browser"
+		"fastcompmgr -F"
 		"alacritty --daemon"
 		"lxpolkit"
 	) 	
