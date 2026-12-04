@@ -1,2 +1,6 @@
 assets/previews
 previews
+vendor/
+docs/
+system/
+scripts/

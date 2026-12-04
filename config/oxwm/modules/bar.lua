@@ -11,7 +11,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format="{} ",
         command = status .. " bt",
-        interval = 15,
+        interval = 60,
         color = colors.cyan,
         underline = false,
         click = status .. " toggle_widget bluetooth",
@@ -20,7 +20,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format="{} ",
         command = status .. " net",
-        interval = 10,
+        interval = 30,
         color = colors.cyan,
         underline = false,
     }),
@@ -28,7 +28,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format="{} ",
 		command = status .. " wifi",
-        interval = 10,
+        interval = 30,
         color = colors.green,
         underline = false,
 		click = status .. " toggle_widget wifi",
@@ -44,7 +44,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format=" {} ",
         command = status .. " cpu",
-        interval = 5,
+        interval = 15,
         color = colors.cyan,
         underline = true,
     }),
@@ -52,7 +52,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format=" {} ",
         command = status .. " mem",
-        interval = 5,
+        interval = 15,
         color = colors.red,
         underline = true,
     }),
@@ -60,16 +60,17 @@ local blocks = {
     oxwm.bar.block.shell({
 		format=" {} ",
         command = status .. " sound",
-        interval = 2,
+        interval = 10,
         color = colors.magenta,
         underline = true,
-        click = status .. " volume_step",
+        mouse_up = status .. " volume_step up",
+		mouse_down = status .. " volume_step down",
     }),
     -- datetime
 		oxwm.bar.block.datetime({
 	    format = " 󰥔 {} ",
 	    date_format = "%I:%M %p",  -- strftime format
-		interval = 40,
+		interval = 60,
         color = colors.red,
 	    underline = true,
 		click = status .. " toggle_widget calendar",
@@ -78,7 +79,7 @@ local blocks = {
     oxwm.bar.block.shell({
 		format=" {} ",
         command = status .. " monitor",
-        interval = 5,
+        interval = 15,
         color = colors.green,
         underline = false,
         click = status .. " toggle_monitor",

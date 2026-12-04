@@ -132,10 +132,19 @@ toggle_monitor() {
 }
 
 volume_step() {
+	local dir="${1:-up}"
+	local step="${2:-5}"
 	local pct v
 	v=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*Volume: \([0-9.]*\).*/\1/p')
 	[ -z "$v" ] && v=0
-	pct=$(awk -v v="$v" 'BEGIN{n = int(v*100 + 0.5) + 5; if (n > 100) n = 0; print n}')
+	pct=$(awk -v v="$v" -v step="$step" -v dir="$dir" 'BEGIN{
+		n = int(v*100 + 0.5)
+		if (dir == "up" || dir == "+") n += step
+		else if (dir == "down" || dir == "-") n -= step
+		if (n < 0) n = 0
+		if (n > 100) n = 100
+		print n
+	}')
 	wpctl set-volume @DEFAULT_AUDIO_SINK@ "$pct%"
 	if [ "$pct" -gt 0 ]; then
 		wpctl set-mute @DEFAULT_AUDIO_SINK@ 0

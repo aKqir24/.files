@@ -1,3 +1,3 @@
 [submodule "resources/matugen-themes"]
-	path = resources/matugen
+	path = vendor/matugen-themes
 	url = https://github.com/aKqir24/matugen-themes.git
