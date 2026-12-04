@@ -12,6 +12,13 @@ Finally I am satisfied, the story of this rice is when I got tired of trying so 
 ## Preview
 <img width="1152" height="864" alt="gscreenshot_2026-09-13-203834" src="https://github.com/user-attachments/assets/1b4932e2-24b0-411d-a855-f62f9165a24d" />
 
+## Requirements
+
+**OS**: Devuan / Debian (stable)  
+**WM**: oxwm  
+**Shell**: bash (with `.bashrc`, `.profile`, `.bash_profile`, `.xprofile`)  
+**Dependencies**: See [Prerequisites](#prerequisites) table below.
+
 ## Structure
 
 ```
@@ -23,6 +30,15 @@ Finally I am satisfied, the story of this rice is when I got tired of trying so 
 ├── vendor/         # git submodules            → matugen-themes (theme templates)
 ├── assets/         # fonts, icons              → ~/.local/share/{fonts,icons}
 └── docs/           # specs, notes              → documentation
+```
+
+## Quick Install
+
+```bash
+# Clone and run the setup wizard
+git clone https://github.com/aKqir24/.files.git ~/.files
+cd ~/.files
+./setup.sh
 ```
 
 ## Prerequisites
@@ -42,23 +58,9 @@ Finally I am satisfied, the story of this rice is when I got tired of trying so 
 | **File manager** | pcmanfm |
 | **Image viewer** | viewnior |
 
-## Quick Install
+## Post-Install Steps
 
-```bash
-# Clone and run the setup wizard
-git clone https://github.com/aKqir24/.files.git ~/.files
-cd ~/.files
-./setup.sh
-```
-
-The wizard will:
-1. Show the proposed structure (auto-detects Devuan/Debian + oxwm)
-2. Confirm before applying
-3. Stow `home/` → `~` and `config/` → `~/.config`
-4. Optionally install system configs to `/etc` (network, udev, init.d)
-5. Initialize git submodules (matugen-themes)
-
-## Manual Steps (after wizard)
+After the wizard completes:
 
 ```bash
 # Fonts
@@ -85,7 +87,3 @@ git submodule update --remote vendor/matugen-themes
 ## Matugen Themes
 
 Templates in `vendor/matugen-themes/templates/` cover 80+ applications. See `config/matugen/config.toml` for configured outputs.
-
-## License
-
-MIT
