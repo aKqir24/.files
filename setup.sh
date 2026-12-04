@@ -6,6 +6,10 @@
 # Everything above the "STAGES" marker is the wizard library: do not hand-edit
 # it. Author the per-step stages below the marker.
 
+# shellcheck disable=SC2317
+# Functions are used by run_wizard() called at end of file; shellcheck doesn't
+# trace the call graph through the function definition order.
+
 set -euo pipefail
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -15,20 +19,18 @@ set -euo pipefail
 # ── Color system (graceful degradation) ─────────────────────────────────────
 # Respect NO_COLOR, TERM=dumb, and non-TTY (piped) output.
 if [[ -n "${NO_COLOR:-}" ]] || [[ "${TERM:-}" == "dumb" ]] || ! [[ -t 1 ]]; then
-  BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""; RED=""; MAGENTA=""
+  BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""
 else
   if command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 256 ]]; then
     # 256-color / truecolor palette
     BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
     BLUE=$(tput setaf 33); GREEN=$(tput setaf 82); YELLOW=$(tput setaf 226); CYAN=$(tput setaf 51)
-    RED=$(tput setaf 196); MAGENTA=$(tput setaf 201)
   elif command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
     # 8-color fallback
     BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
     BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3); CYAN=$(tput setaf 6)
-    RED=$(tput setaf 1); MAGENTA=$(tput setaf 5)
   else
-    BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""; RED=""; MAGENTA=""
+    BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""
   fi
 fi
 
@@ -124,8 +126,8 @@ ask() {
   local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0
   current=$(_existing "$key" || true)
   # Readline needs the colour codes wrapped in \001..\002 to place the cursor.
-  p="  $s$BOLD$e$prompt$s$RESET$e "
-  [[ -n "$current" ]] && p+="$s$DIM$e[Enter keeps current]$s$RESET$e "
+  p="  ${s}${BOLD}${e}${prompt}${s}${RESET}${e} "
+  [[ -n "$current" ]] && p+="${s}${DIM}${e}[Enter keeps current]${s}${RESET}${e} "
   read -e -r -p "$p" input || rc=1
   if (( rc )) && [[ -z "$input" ]]; then return 1; fi
   [[ -z "$input" && -n "$current" ]] && input="$current"
