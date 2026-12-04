@@ -12,15 +12,6 @@ Finally I am satisfied, the story of this rice is when I got tired of trying so 
 ## Preview
 <img width="1152" height="864" alt="gscreenshot_2026-09-13-203834" src="https://github.com/user-attachments/assets/1b4932e2-24b0-411d-a855-f62f9165a24d" />
 
-## Requirements
-
-**OS**: Devuan / Debian (stable)  
-**WM**: oxwm  
-**Shell**: bash (with `.bashrc`, `.profile`, `.bash_profile`, `.xprofile`)  
-**Dependencies**: See [Prerequisites](#prerequisites) table below.
-
-## Structure
-
 ```
 .files/
 ├── home/           # stow -t ~ home/          → user configs (.bashrc, .profile, .xprofile, etc.)
@@ -31,16 +22,6 @@ Finally I am satisfied, the story of this rice is when I got tired of trying so 
 ├── assets/         # fonts, icons              → ~/.local/share/{fonts,icons}
 └── docs/           # specs, notes              → documentation
 ```
-
-## Quick Install
-
-```bash
-# Clone and run the setup wizard
-git clone https://github.com/aKqir24/.files.git ~/.files
-cd ~/.files
-./setup.sh
-```
-
 ## Prerequisites
 
 | Component | Package |
@@ -57,6 +38,15 @@ cd ~/.files
 | **Status bar** | bottom |
 | **File manager** | pcmanfm |
 | **Image viewer** | viewnior |
+
+## Quick Install
+
+```bash
+# Clone and run the setup wizard
+git clone https://github.com/aKqir24/.files.git ~/.files
+cd ~/.files
+./setup.sh
+```
 
 ## Post-Install Steps
 
@@ -83,7 +73,3 @@ oxwm --reload
 cd ~/.files
 git submodule update --remote vendor/matugen-themes
 ```
-
-## Matugen Themes
-
-Templates in `vendor/matugen-themes/templates/` cover 80+ applications. See `config/matugen/config.toml` for configured outputs.
