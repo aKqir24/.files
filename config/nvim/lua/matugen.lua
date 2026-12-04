@@ -1,1 +1,1 @@
-../../../resources/matugen/templates/neovim/init.lua
+../../../vendor/matugen-themes/templates/neovim/init.lua

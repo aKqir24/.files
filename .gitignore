@@ -1,6 +1,7 @@
-.config/rofi/colors.rasi
-.config/dunst/dunstrc
+config/rofi/colors.rasi
+config/dunst/dunstrc
+config/GIMP
 assets/.fonts/Pack
-assets//.fonts/CustomTkinter_shapes_font.otf
+assets/.fonts/CustomTkinter_shapes_font.otf
 assets/.fonts/Roboto-Medium.ttf
 assets/.fonts/Roboto-Regular.ttf

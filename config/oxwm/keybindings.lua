@@ -1,5 +1,5 @@
 -- Basic window management
-local launch = os.getenv("HOME") .. "/.files/configs/rofi/launch.sh"
+local launch = os.getenv("HOME") .. "/.config/rofi/launch.sh"
 oxwm.key.bind({ modkey }, "E", oxwm.spawn("pcmanfm"))
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
 oxwm.key.bind({ modkey, "Shift" }, "Slash", oxwm.show_keybinds())

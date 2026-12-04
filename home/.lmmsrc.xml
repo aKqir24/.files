@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!DOCTYPE lmms-config-file>
+<lmms configversion="3" version="1.3.0-alpha.2.17+4fde529">
+  <MidiAlsaRaw device="default"/>
+  <MidiJack device="lmms"/>
+  <MidiSndio device=""/>
+  <Midialsaseq device="default"/>
+  <app loopmarkermode="closest" language="en" openlastproject="0" configured="1" sololegacybehavior="0" disablebackup="0" nommpz="0"/>
+  <audioalsa channels="2" device="null"/>
+  <audioengine sanitizemix="1" framesperaudiobuffer="32" samplerate="44100" mididev="ALSA-Sequencer (Advanced Linux Sound Architecture)" audiodev="SDL (Simple DirectMedia Layer)"/>
+  <audiojack clientname="lmms" output2="" input2="" output1="" input1=""/>
+  <audiooss channels="2" device="/dev/dsp"/>
+  <audiopa channels="2" device="default"/>
+  <audioportaudio inputchannels="0" outputdevice="" inputdevice="" outputchannels="0" backend=""/>
+  <audiosdl device="" inputdevice=""/>
+  <audiosndio channels="2" device=""/>
+  <audiosoundio out_device_id="alsa_output.pci-0000_00_1b.0.analog-stereo" out_device_raw="no" backend="PulseAudio"/>
+  <midi midiautoassign="none" autoquantize="0"/>
+  <midioss device="/dev/midi"/>
+  <paths gigdir="/home/aKqir24/Documents/lmms/samples/gig/" ladspadir="/home/aKqir24/Documents/lmms/plugins/ladspa/" vstdir="/home/aKqir24/Documents/lmms/plugins/VST/" theme="/home/aKqir24/Documents/lmms/themes/Material 3/" sf2dir="/home/aKqir24/Documents/lmms/samples/soundfonts" workingdir="/home/aKqir24/Documents/lmms/" defaultsf2="/home/aKqir24/Documents/lmms/samples/soundfonts/Arachno_SoundFont_Version_1.0.sf2" stkdir="/tmp/.mount_lmms.aJPLJDb/usr/bin/../share/stk/rawwaves/" backgroundtheme=""/>
+  <tooltips disabled="0"/>
+  <ui oneinstrumenttrackwindow="0" trackdeletionwarning="1" saveinterval="2" letpreviewsfinish="0" pianorollzoomvertical="3" pianorollsnap="0" smoothscroll="0" pianorollquantization="6" showfaderticks="0" autoscroll="stepped" detachbehavior="hide" sidebaronright="0" enableautosave="1" printnotelabels="1" pianorollzoom="3" mixerchanneldeletionwarning="1" songeditorsnap="5" compacttrackbuttons="0" vstalwaysontop="1" vstembedmethod="none" disableautoquit="1" songeditorzoom="151" pianorollnotelength="3" animateafp="1" displaywaveform="0" enablerunningautosave="0"/>
+  <recentfiles>
+    <file path="/home/aKqir24/Documents/lmms/templates/default.mpt"/>
+    <file path="userprojects:Rest ( Song ).mmpz"/>
+    <file path="/home/aKqir24/Documents/lmms/recover.mmp"/>
+    <file path="userprojects:ikaw kidando2.mmpz"/>
+    <file path="userprojects:ikaw kidando.mmpz"/>
+  </recentfiles>
+  <favoriteitems/>
+</lmms>

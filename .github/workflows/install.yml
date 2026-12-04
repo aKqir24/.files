@@ -38,4 +38,4 @@ jobs:
         export DEBIAN_FRONTEND=noninteractive
         export GITHUB_ACTIONS=true
         sed 's/*) continue ;;/*) wm="i3"; req="x11 ;;"/g'
-        bash -c "$(curl -fsSL https://raw.githubusercontent.com/aKqir24/.files/refs/heads/master/install.sh)"
+        bash -c "$(curl -fsSL https://raw.githubusercontent.com/aKqir24/.files/refs/heads/master/setup.sh)"

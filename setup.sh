@@ -12,11 +12,24 @@ set -euo pipefail
 # Wizard library: delightful, consistent UX, identical across every wizard.
 # ──────────────────────────────────────────────────────────────────────────
 
-if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
-  BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
-  BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3); CYAN=$(tput setaf 6)
+# ── Color system (graceful degradation) ─────────────────────────────────────
+# Respect NO_COLOR, TERM=dumb, and non-TTY (piped) output.
+if [[ -n "${NO_COLOR:-}" ]] || [[ "${TERM:-}" == "dumb" ]] || ! [[ -t 1 ]]; then
+  BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""; RED=""; MAGENTA=""
 else
-  BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""
+  if command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 256 ]]; then
+    # 256-color / truecolor palette
+    BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
+    BLUE=$(tput setaf 33); GREEN=$(tput setaf 82); YELLOW=$(tput setaf 226); CYAN=$(tput setaf 51)
+    RED=$(tput setaf 196); MAGENTA=$(tput setaf 201)
+  elif command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
+    # 8-color fallback
+    BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
+    BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3); CYAN=$(tput setaf 6)
+    RED=$(tput setaf 1); MAGENTA=$(tput setaf 5)
+  else
+    BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""; CYAN=""; RED=""; MAGENTA=""
+  fi
 fi
 
 # Author sets this at the top of the stages section.
@@ -183,6 +196,9 @@ set_var() {
 finish() {
   _clear
   printf '\n%s%s  ✓ Setup complete%s\n' "$BOLD" "$GREEN" "$RESET"
+  printf '%s  ┌─────────────────────────────────────────────────────┐%s\n' "$DIM" "$RESET"
+  printf '%s  │  %s All configs deployed successfully!%s              %s│%s\n' "$DIM" "$GREEN" "$RESET" "$DIM" "$RESET"
+  printf '%s  └─────────────────────────────────────────────────────┘%s\n' "$DIM" "$RESET"
   (( ${#WRITTEN_ENV[@]} ))    && note "wrote ${#WRITTEN_ENV[@]} value(s) to $ENV_FILE: ${WRITTEN_ENV[*]}"
   (( ${#WRITTEN_SECRET[@]} )) && note "set ${#WRITTEN_SECRET[@]} GitHub secret(s): ${WRITTEN_SECRET[*]}"
   if (( ${#SKIPPED[@]} )); then
@@ -203,7 +219,7 @@ DOTFILES_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 run_wizard() {
 
-TOTAL_STAGES=5
+TOTAL_STAGES=6
 
 banner "aKqir's Dotfiles Setup"
 
@@ -241,6 +257,7 @@ printf '  • stow home/ → ~ (user configs)\n'
 printf '  • stow config/ → ~/.config (app configs)\n'
 printf '  • Offer to install system/ files with sudo\n'
 printf '  • Initialize git submodules (vendor/matugen-themes)\n'
+printf '\n  [!] Please do make sure to backup your files!! \n  I am not responsible if you make some mistakes.\n'
 printf '\n'
 if ! confirm "Apply this structure now? (recommended)"; then
   say "Aborted. Run again when ready."
@@ -259,16 +276,83 @@ say "Removing any conflicting symlinks in ~/.config..."
 # Remove existing symlinks that would conflict
 find ~/.config -maxdepth 1 -type l -exec rm -v {} \; 2>/dev/null || true
 
+say "Removing conflicting real files (backed up to /tmp)..."
+# Back up and remove any real files that would conflict with stow
+for f in ~/.bash_profile ~/.bashrc ~/.profile ~/.xprofile; do
+  if [[ -e "$f" && ! -L "$f" ]]; then
+    cp -v "$f" "/tmp/$(basename "$f").bak" 2>/dev/null || true
+    rm -fv "$f"
+  fi
+done
+
 say "Stowing home/ → ~"
 cd "$DOTFILES_ROOT"
-stow -v -t ~ home/ --adopt
+if ! stow -v -t ~ home/; then
+  warn "Stowing home/ failed — likely due to existing files not owned by stow."
+  if confirm "Use --adopt? (may overwrite your existing configs)"; then
+    stow -v --adopt -t ~ home/
+  else
+    say "Aborted. Run again when ready."
+    exit 0
+  fi
+fi
 
 say "Stowing config/ → ~/.config"
-stow -v -t ~/.config config/ --adopt
+if ! stow -v -t ~/.config config/; then
+  warn "Stowing config/ failed — likely due to existing files not owned by stow."
+  if confirm "Use --adopt? (may overwrite your existing configs)"; then
+    stow -v --adopt -t ~/.config config/
+  else
+    say "Aborted. Run again when ready."
+    exit 0
+  fi
+fi
 
 info "User configs deployed."
 
-# ── Stage 4: System configs (sudo) ─────────────────────────────────────────
+# ── Stage 4: External configs (PhotoGIMP + zen-vscodium) ─────────────────────
+stage "External configs (PhotoGIMP & zen-vscodium)"
+say "These are cloned repos that provide configs for GIMP and VS Code (VSCodium)."
+printf '\\n'
+if confirm "Clone and stow PhotoGIMP and zen-vscodium configs? (recommended)" ; then
+  say "Setting up PhotoGIMP..."
+  mkdir -p "$HOME/.local/share"
+  if [[ ! -d "$HOME/.local/share/PhotoGIMP" ]]; then
+    git clone --depth 1 https://github.com/Diolinux/PhotoGIMP.git "$HOME/.local/share/PhotoGIMP"
+    info "PhotoGIMP cloned (shallow, no commit history)."
+  else
+    info "PhotoGIMP already cloned, skipping."
+  fi
+  # Stow GIMP config from PhotoGIMP
+  if [[ -d "$HOME/.local/share/PhotoGIMP/.config/GIMP" ]]; then
+    stow -v -d "$HOME/.local/share/PhotoGIMP" -t "$HOME/.config" .config .local
+    info "PhotoGIMP GIMP config stowed."
+  fi
+
+  say "Setting up zen-vscodium..."
+  if [[ ! -d "$HOME/.local/share/zen-vscodium" ]]; then
+    # Use SSH if running as aKqir24, else HTTPS
+    if [[ "$(whoami)" == "aKqir24" ]]; then
+      git clone --depth 1 git@github.com:aKqir24/zen-vscodium.git "$HOME/.local/share/zen-vscodium"
+    else
+      git clone --depth 1 https://github.com/aKqir24/zen-vscodium.git "$HOME/.local/share/zen-vscodium"
+    fi
+    info "zen-vscodium cloned (shallow, no commit history)."
+  else
+    info "zen-vscodium already cloned, skipping."
+  fi
+  # Stow .gitignore and .vscode-oss from zen-vscodium
+  if [[ -d "$HOME/.local/share/zen-vscodium" ]]; then
+    stow -v -d "$HOME/.local/share/zen-vscodium" -t "$HOME" .gitignore .vscode-oss
+    info "zen-vscodium configs stowed."
+  fi
+else
+  warn "Skipped external configs. You can clone them manually later:"
+  note "  git clone --depth 1 https://github.com/Diolinux/PhotoGIMP.git ~/.local/share/PhotoGIMP"
+  note "  git clone --depth 1 https://github.com/aKqir24/zen-vscodium.git ~/.local/share/zen-vscodium"
+fi
+
+# ── Stage 5: System configs (sudo) ─────────────────────────────────────────
 stage "System configs (requires sudo)"
 say "The following system files can be installed:"
 find "$DOTFILES_ROOT/system" -type f | sed "s|$DOTFILES_ROOT/system/|  /etc/|"
@@ -296,7 +380,7 @@ else
   note "  sudo cp -r $DOTFILES_ROOT/scripts/init.d/* /etc/init.d/"
 fi
 
-# ── Stage 5: Git submodules & final steps ──────────────────────────────────
+# ── Stage 6: Git submodules & final steps ──────────────────────────────────
 stage "Submodules & final steps"
 say "Initializing git submodules (vendor/matugen-themes)..."
 cd "$DOTFILES_ROOT"

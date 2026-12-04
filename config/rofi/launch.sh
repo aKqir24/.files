@@ -1,5 +1,5 @@
 #!/bin/sh
-ROFI_DIR="$HOME/.files/configs/rofi"
+ROFI_DIR="$HOME/.config/rofi"
 WIDGET="${1:-launcher}"
 THEME_FILE="$ROFI_DIR/styles/${WIDGET}.rasi"
 
