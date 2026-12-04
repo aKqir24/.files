@@ -111,7 +111,7 @@ sound() {
 }
 
 toggle_widget() {
-	bash "$HOME/.files/configs/rofi/launch.sh" "${1}"
+	bash "$HOME/.config/rofi/launch.sh" "${1}"
 }
 
 monitor() {

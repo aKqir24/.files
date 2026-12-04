@@ -65,7 +65,7 @@
 		fi
 	done
 	echo "90"; echo "# Giving time for the wm to load..."
-	sleep 5
+	sleep 2
 	echo "100"; echo "# Setup complete!"
 	sleep 0.3
 ) | zenity --progress \

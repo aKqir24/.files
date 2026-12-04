@@ -63,8 +63,10 @@ local blocks = {
         interval = 10,
         color = colors.magenta,
         underline = true,
-        mouse_up = status .. " volume_step up",
-		mouse_down = status .. " volume_step down",
+        click = { 
+			{ button = 4, command = status .. " volume_step up" },
+			{ button = 5, command = status .. " volume_step down" }
+		},
     }),
     -- datetime
 		oxwm.bar.block.datetime({
@@ -87,7 +89,7 @@ local blocks = {
     -- rightmost: power menu icon
     oxwm.bar.block.static({
         text = "  ",
-        interval = 60,
+        interval = 999999999,
         color = colors.yellow,
         underline = false,
 		click = status .. " toggle_widget powermenu",
