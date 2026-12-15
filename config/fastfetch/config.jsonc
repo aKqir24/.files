@@ -1,93 +1,69 @@
 {
-	"logo": {
-		"width": 56,
-		"height": 14,
-		"source": "~/.cache/fetch_logo.txt",
-		"type": "file",
-		"position": "top",
-		"color": {"1": "green", "2": "yellow"},
-		"padding": {
-			"top": 1,
-			"right": 0,
-			"left": 2
-		}
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "width": 56,
+    "height": 14,
+    "source": "~/.cache/fetch_logo.txt",
+    "type": "file",
+    "position": "top",
+    "color": {
+      "1": "green",
+      "2": "yellow"
     },
-    "display": {
-        "separator": " ",
-        "color": {
-			"separator": "blue",
-            "keys": "green",
-			"width": 0
-        },
-		"key": {
-            "width": 20,
-			"paddingLeft": 3
-        },
-        "size": {
-            "ndigits": 0,
-            "maxPrefix": "GB"
-        },
-        "percent": {
-            "type": 1
-        }
+    "padding": {
+      "top": 1,
+      "right": 0,
+      "left": 2
+    }
+  },
+  "display": {
+    "separator": "",
+    "showErrors": false,
+    "constants": [
+      "\u001b[38;2;246;224;128m",
+      "\u001b[38;2;226;184;66m",
+      "\u001b[38;2;140;118;62m",
+      "\u001b[1;48;2;246;224;128;38;2;20;17;13m",
+      "\u001b[48;2;226;184;66;38;2;20;17;13m",
+      "\u001b[0m",
+      "\u001b[38;2;232;225;204m"
+    ],
+    "color": {
+      "output": "38;2;232;225;204",
+      "separator": "38;2;140;118;62"
     },
-    "modules": [
-		"break",
-		{
-	      "type": "custom",
-		  "key": "            {#31} {#32} {#33} {#34} {#35} {#36} {#37} {#91} {#92} {#93} {#94} {#95} {#96} {#97}{#}"
-	    },
-		"break",
-		{
-            "type": "title",
-            "format": "  {#32}{#42}{#30}  {#}{#7}{#92}  {user-name}  {#}"
-		},
-		{
-			"key": "├─────────────┐",
-			"type": "custom"
-		},
-		{
-		    "key": "├─ {#32}󰇅  {#92}HNAME   {#keys}│",
-            "type": "title",
-            "format": "{host-name}"
-        },
-        {
-			"type": "kernel",
-			"key": "├─ {#32}  {#92}KERNEL  {#keys}│"
-        },
-		{
-			"type": "os",
-			"key": "├─ {#32}  {#92}DISTRO  {#keys}│"
-		},
-		{
-			"type": "cpu",
-			"showPeCoreCount": true,
-			"key": "├─ {#32}  {#92}CPU     {#keys}│"
-		},
-		{
-			"type": "disk",
-			"key": "├─ {#32}  {#92}DISK    {#keys}│"
-		},
-		{
-			"type": "display",
-			"key": "├─ {#32}  {#92}DISPLAY {#keys}│"
-		},
-		{
-			"type": "uptime",
-			"key": "├─ {#32}  {#92}UPTIME  {#keys}│"
-		},
-		{
-			"type": "packages",
-			"key": "├─ {#32}  {#92}PACKS   {#keys}│"
-		},
-		{
-			"type": "terminal",
-			"key": "└─ {#32}  {#92}TERM    {#keys}│"
-		},
-		{
-            "key": "              └───────────────────────────────────────┘",
-            "type": "custom"
-        },
-		"break"
-    ]
+    "key": {
+      "paddingLeft": 2
+    },
+    "size": {
+      "ndigits": 0,
+      "maxPrefix": "GB"
+    },
+    "percent": {
+      "type": 1
+    }
+  },
+  "modules": [
+    {"type": "break"},
+    {"type": "title", "format": "  {$3}┌─ {$5}   {$4} {user-name} {$6} {$3}──────────────────────────────────────{$6}"},
+    {"type": "custom", "format": "  {$3}├─ {$1}SYSTEM {$3}────────────────────────────────────────────"},
+    {"type": "title", "format": "  {$3}│  {$2}  {$1}HNAME   {$7}{host-name}"},
+    {"type": "colors", "key": "{$3}│  {$2}󰏘  {$1}PALETTE {$6}", "symbol": "square", "block": {"width": 2}},
+    {"type": "os", "key": "{$3}│  {$2}󰌽  {$1}DISTRO  {$6}", "format": "{pretty-name}"},
+    {"type": "kernel", "key": "{$3}│  {$2}  {$1}KERNEL  {$6}"},
+    {"type": "uptime", "key": "{$3}│  {$2}  {$1}UPTIME  {$6}"},
+    {"type": "packages", "key": "{$3}│  {$2}󰏖  {$1}PACKS   {$6}"},
+    {"type": "custom", "format": "  {$3}├─ {$1}HARDWARE {$3}──────────────────────────────────────────"},
+    {"type": "cpu", "key": "{$3}│  {$2}  {$1}CPU     {$6}"},
+    {"type": "gpu", "key": "{$3}│  {$2}󰢮  {$1}GPU     {$6}"},
+    {"type": "memory", "key": "{$3}│  {$2}󰍛  {$1}MEMORY  {$6}"},
+    {"type": "disk", "key": "{$3}│  {$2}  {$1}DISK    {$6}", "format": "{size-used} / {size-total} ({size-percentage}) {$3}· {filesystem} {mountpoint}{$6}"},
+    {"type": "display", "key": "{$3}│  {$2}  {$1}DISPLAY {$6}"},
+    {"type": "custom", "format": "  {$3}├─ {$1}SESSION {$3}───────────────────────────────────────────"},
+    {"type": "wm", "key": "{$3}│  {$2}  {$1}WM      {$6}"},
+    {"type": "shell", "key": "{$3}│  {$2}  {$1}SHELL   {$6}"},
+    {"type": "terminal", "key": "{$3}│  {$2}󰆍  {$1}TERM    {$6}"},
+    {"type": "terminalfont", "key": "{$3}│  {$2}  {$1}FONT    {$6}"},
+    {"type": "custom", "format": "  {$3}└─────────────────────────────────────────────────────{$6}"}
+  ]
 }

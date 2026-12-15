@@ -21,6 +21,8 @@ bold_italic = {
 	family = "Hurmit Nerd Font", 
 	style = "bold italic"
 }
+offset = { x = 0, y = 4 }
+glyph_offset = { x = 0, y = 2 }
 
 [env]
 WINIT_UNIX_BACKEND = "x11"

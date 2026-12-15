@@ -17,10 +17,10 @@ $cmd_duration $directory$git_branch
 symbol = '-'
 style = 'fg:bright-black'
 
-# Replace the "❯" symbol in the prompt with "➜"
-[character]                            
-success_symbol = "[ ](bold bright-white)"
-error_symbol = "[ ](bold bright-red)"
+# Replace the "❯" symbol in the prompt with "➜"  
+[character]
+success_symbol = '[\[](bright-white)[󰨓](bold white)[\]](bright-white)'
+error_symbol   = '[\[](bright-white)[󰨓](bold red)[\]](bright-white)'
 
 # Disable the package module, hiding it from the prompt completely
 [package]
@@ -31,14 +31,14 @@ style = "bg: bright-black"
 symbol = "󰘬"
 truncation_length = 12
 truncation_symbol = ""
-format = " [ ](bold white) [](cyan)[$symbol $branch(:$remote_branch)](fg:dimmed bright-black bg:cyan)[ ](bold fg:cyan)"
+format = "[ ](bold white) (cyan)[ $symbol $branch(:$remote_branch) ](fg:dimmed bright-black bg:cyan) (bold fg:cyan)"
 
 [git_commit]
 commit_hash_length = 4
 tag_symbol = " "
 
 [git_state]
-format = '[\($state( $progress_current of $progress_total)\)]($style) '
+format = '[ \($state( $progress_current of $progress_total)\) ]($style) '
 cherry_pick = "[🍒 PICKING](bold red)"
 
 [git_status]
@@ -49,13 +49,13 @@ diverged = " 😵 "
 untracked = " 🤷 ‍"
 stashed = " 📦 "
 modified = " 📝 "
-staged = '[++\($count\)](green)'
+staged = '[ ++\($count\) ](green)'
 renamed = " ✍️ "
 deleted = " 🗑 "
 
 [hostname]
 ssh_only = false
-format =  "[•$hostname](bg:purple bold fg:bright-white)[](bold fg:purple)"
+format =  "[ •$hostname ](bg:purple bold fg:bright-white) (bold fg:purple)"
 trim_at = ".companyname.com"
 disabled = false
 
@@ -74,7 +74,7 @@ disabled = true
 [username]
 style_user = "bold bg:252 fg:235"
 style_root = "red bold"
-format = "[](bold fg:252)[$user]($style)"
+format = "(bold fg:252) [ $user ]($style)"
 disabled = false
 show_always = true
 
@@ -84,7 +84,7 @@ read_only = "  "
 style = "bg:blue fg:dimmed bright-black"
 truncation_length = 2
 truncation_symbol = ".../"
-format = '[](bold fg:blue)[󰉋 → $path]($style)[](bold fg:blue)'
+format = '(bold fg:blue)[ 󰉋 → $path ]($style) (bold fg:blue)'
 
 [directory.substitutions]
 "Desktop" = "  "
@@ -97,4 +97,4 @@ format = '[](bold fg:blue)[󰉋 → $path]($style)[](bold fg:blue)'
 
 [cmd_duration]
 min_time = 0
-format = '[](bold fg:yellow)[󰪢 $duration](bold bg:yellow fg:dimmed bright-black)[](bold fg:yellow)'
+format = '(bold fg:yellow)[ 󰪢 $duration ](bold bg:yellow fg:dimmed bright-black) (bold fg:yellow)'
