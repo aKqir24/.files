@@ -1,21 +1,92 @@
 /**
- * Rofi Common Theme Variables & Defaults
+ * Rofi TUI Theme Tokens & Defaults
+ * Flat terminal look, MD3 surface layering, Matugen colors.
+ * UX cues inspired by Yazi (indicator / find_keyword / which) and
+ * OpenTUI (explicit focus state, keyboard-first affordances).
  **/
 
 @import "font.rasi"
-@import "colors.rasi"
+@import "~/.cache/matugen/rofi-colors.rasi"
 
 * {
-    bg-card:                     var(surface-container-high);
+    /* Surfaces: window < inputbar < selected, like Yazi's pane/status layering */
+    bg:                          var(surface-container-low);
     bg-surface:                  var(surface-container);
-    bg-hover:                    var(surface-container-highest);
+    bg-elevated:                 var(surface-container-high);
+    bg-hover:                    var(primary-container);
     fg:                          var(on-surface);
-	bg:							 var(surface-container-low);
     fg-dim:                      var(on-surface-variant);
+    fg-selected:                 var(on-primary-container);
     accent:                      var(primary);
+    hint:                        var(outline);
     border:                      var(outline-variant);
+
+    font:                        @font-default;
+    background-color:            @bg;
+    text-color:                  @fg;
+    border:                      0px;
+    border-color:                @border;
+    border-radius:               0px;
+}
+
+window {
+    border:                      1px solid;
+    border-color:                @border;
+    padding:                     0px;
+}
+
+inputbar, message {
+    background-color:            @bg-surface;
+    border:                      0px 0px 1px 0px;
+    border-color:                @border;
+    padding:                     8px 12px;
+    spacing:                     8px;
+}
+
+/* Mode tabs: active vs inactive (Yazi tabs.active / inactive) */
+mode-switcher {
+    background-color:            @bg-surface;
+    border:                      0px 0px 1px 0px;
+    border-color:                @border;
+    spacing:                     4px;
+    padding:                     4px 8px;
+}
+
+button {
+    background-color:            transparent;
+    text-color:                  @fg-dim;
+    border-radius:               4px;
+    padding:                     4px 8px;
+}
+
+button selected.normal {
+    background-color:            @bg-elevated;
+    text-color:                  @accent;
+}
+
+listview {
+    background-color:            @bg;
+    spacing:                     0px;
+    padding:                     0px;
+    margin:                      0px;
+    scrollbar:                   true;
+    scrollbar-width:             6px;
+}
+
+scrollbar {
+    background-color:            @bg-surface;
+    handle-color:                @border;
+    handle-width:                6px;
+}
+
+element {
+    padding:                     6px 12px;
+    margin:                      0px;
+    spacing:                     10px;
     background-color:            transparent;
     text-color:                  @fg;
+    border:                      0px 0px 0px 2px solid;
+    border-color:                transparent;
 }
 
 element normal.normal {
@@ -23,13 +94,51 @@ element normal.normal {
     text-color:                  @fg;
 }
 
+/* Subtle zebra striping for row scannability */
 element alternate.normal {
-    background-color:            transparent;
+    background-color:            @bg-surface;
     text-color:                  @fg;
+}
+
+/* Yazi indicator.current: accent bar + tinted background = unmistakable focus */
+element selected.normal {
+    background-color:            @bg-hover;
+    text-color:                  @fg-selected;
+    border:                      0px 0px 0px 2px solid;
+    border-color:                @accent;
+}
+
+element-icon {
+    background-color:            transparent;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    /* Yazi mgr.find_keyword: mark the matched substring instead of hiding it */
+    highlight:                   @hl-match;
+}
+
+/* Yazi which / OpenTUI select key hints */
+element-index {
+    text-color:                  @hint;
+    background-color:            transparent;
+    padding:                     0px 4px 0px 0px;
+}
+
+element selected.normal element-index {
+    text-color:                  @accent;
 }
 
 prompt {
     text-color:                  @accent;
-	font:						 @font-icon;
-	margin:						 -4px 1px -4px 0px;
+    font:                        @font-icon;
+    margin:                      -4px 1px -4px 0px;
+}
+
+entry {
+    text-color:                  @fg;
+    placeholder-color:           @hint;
+    cursor-color:                @accent;
+    hide-cursor-on-empty:        false;
 }

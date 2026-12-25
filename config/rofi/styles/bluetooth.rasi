@@ -6,11 +6,6 @@
 @import "theme.rasi"
 
 window {
-    background-color:            @bg-card;
-    border:                      1px solid;
-    border-color:                @border;
-    border-radius:               0px;
-    padding:                     8px;
     width:                       338px;
     location:                    north;
     anchor:                      north;
@@ -26,35 +21,10 @@ mainbox {
 listview {
     lines:                       8;
     fixed-height:                false;
-    spacing:                     4px;
-    padding:                     8px 8px 8px 0px;
-    margin:                      0px;
-    border-radius:               4px;
-    background-color:            @bg;
-}
-
-element {
-    spacing:                     10px;
-    padding:                     6px 0px;
-    border-radius:               0px;
-    background-color:            transparent;
-    text-color:                  @fg;
-}
-
-element selected.normal {
-    background-color:            @bg-hover;
-    text-color:                  @accent;
-    border-color:                @accent;
-    border:                      0px 0px 0px 4px;
-    border-radius:               0px 4px 4px 0px;
 }
 
 element-text {
     expand:                      true;
-    background-color:            transparent;
-    text-color:                  inherit;
     font:                        @font-small;
-    highlight:                   none;
-    padding:                     0px;
     vertical-align:              0.5;
 }

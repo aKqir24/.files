@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "/home/aKqir24/.config/opencode/vendor/i-have-adhd/.opencode/plugins/i-have-adhd.mjs"
+  ],
+  "mcp": {
+    "figcraft-app": {
+      "type": "local",
+      "command": [
+        "/home/aKqir24/Public/.Artcraft-Apps/figcraft-0.19.0-linux-x86_64.AppImage",
+        "cli",
+        "mcp",
+        "--attach",
+        "7979"
+      ]
+    },
+	"pdfcraft-headless": {
+      "type": "local",
+      "command": [
+        "/home/aKqir24/Documents/AB-English-Website/squashfs-root/usr/bin/pdfcraft-cli",
+        "mcp",
+        "--automation-read-root",
+        "/home/aKqir24/Documents/craft-apps-workstation/Pdfcraft/read",
+        "--automation-write-root",
+        "/home/aKqir24/Documents/craft-apps-workstation/Pdfcraft/write"
+      ]
+    },
+    "Astro docs": {
+      "type": "remote",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "enabled": true
+    },
+    "caveman": {
+      "type": "local",
+      "command": [
+        "/home/aKqir24/.caveman/bin/caveman-mcp"
+      ],
+      "enabled": true
+    }
+  },
+  "provider": {
+    "openai": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/openai/v1"
+      },
+      "models": {
+        "caveman-auto": {
+          "name": "Auto",
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "limit": {
+            "context": 872000,
+            "output": 32000
+          }
+        }
+      }
+    },
+    "anthropic": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic/v1"
+      },
+      "models": {
+        "caveman-auto": {
+          "name": "Auto",
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "limit": {
+            "context": 1000000,
+            "output": 32000
+          }
+        }
+      }
+    },
+    "opencode-go": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/compat/opencode-go/v1"
+      }
+    }
+  }
+}

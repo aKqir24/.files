@@ -24,5 +24,5 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 export FZF_DEFAULT_COMMAND="find . -type f"
 export FZF_DEFAULT_OPTS="--height 40% --reverse"
-export SCRIPTS_FOLDER="$HOME/.files/resources/scripts"
+export SCRIPTS_FOLDER="$HOME/.files/scripts"
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'

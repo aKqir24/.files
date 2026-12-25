@@ -39,6 +39,8 @@ text/css=org.neovim.nvim.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=ai.storyteller.wordcraft.desktop;libreoffice.desktop;
 application/x-subrip=org.neovim.nvim.desktop;
 image/x-xfig=engrampa.desktop;ai.storyteller.figcraft.desktop;
+text/markdown=org.neovim.nvim.desktop;
+application/pdf=helium.desktop;
 
 [Default Applications]
 image/jpeg=viewnior.desktop

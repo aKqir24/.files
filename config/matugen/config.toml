@@ -1,50 +1,55 @@
 [config]
 [templates.alacritty]
-input_path = '~/.files/resources/matugen/templates/alacritty.toml'
+input_path = '~/.files/vendor/matugen-themes/templates/alacritty.toml'
 output_path = '~/.cache/matugen/alacritty-colors.toml'
 
+[templates.dunst]
+input_path = '~/.files/vendor/matugen-themes/templates/dunstrc-colors'
+output_path = '~/.cache/matugen/dunstrc-colors'
+post_hook = 'dunstctl reload'
+
 [templates.nvim]
-input_path = '~/.files/resources/matugen/templates/neovim/template.lua'
+input_path = '~/.files/vendor/matugen-themes/templates/neovim/template.lua'
 output_path = '~/.cache/matugen/nvim-colors.lua'
 post_hook = 'pkill -SIGUSR1 nvim || true'
 
 [templates.oxwm-colors]
-input_path = '~/.files/resources/matugen/templates/oxwm-colors.lua'
+input_path = '~/.files/vendor/matugen-themes/templates/oxwm-colors.lua'
 output_path = '~/.cache/matugen/oxwm-colors.lua'
 
 [templates.vscode-raw]
-input_path = '~/.files/resources/matugen/templates/vscode-colors'
+input_path = '~/.files/vendor/matugen-themes/templates/vscode-colors'
 output_path = '~/.cache/matugen/vscode-colors'
 
 [templates.vscode-json]
-input_path = '~/.files/resources/matugen/templates/vscode-colors.json'
+input_path = '~/.files/vendor/matugen-themes/templates/vscode-colors.json'
 output_path = '~/.cache/matugen/vscode-colors.json'
 
 [templates.wine]
-input_path = '~/.files/resources/matugen/templates/wine.reg'
+input_path = '~/.files/vendor/matugen-themes/templates/wine.reg'
 output_path = '~/.cache/matugen/wine.reg'
 post_hook = 'wine regedit ~/.cache/matugen/wine.reg || true'
 
 [templates.gtk3]
-input_path = '~/.files/resources/matugen/templates/gtk-colors.css'
+input_path = '~/.files/vendor/matugen-themes/templates/gtk-colors.css'
 output_path = '~/.cache/matugen/gtk-3.0-colors.css'
 post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-{{mode}}'
 
 [templates.gtk4]
-input_path = '~/.files/resources/matugen/templates/gtk-colors.css'
+input_path = '~/.files/vendor/matugen-themes/templates/gtk-colors.css'
 output_path = '~/.cache/matugen/gtk-4.0-colors.css'
-post_hook = '~/.files/resources/matugen/post-hook-scripts/gtk-themes-reload.sh'
+post_hook = '~/.files/vendor/matugen-themes/post-hook-scripts/gtk-themes-reload.sh'
 
 [templates.rofi]
-input_path = '~/.files/resources/matugen/templates/rofi-colors.rasi'
+input_path = '~/.files/vendor/matugen-themes/templates/rofi-colors.rasi'
 output_path = '~/.cache/matugen/rofi-colors.rasi'
 
 [templates.obs]
-input_path = '~/.files/resources/matugen/templates/matugen.obt'
+input_path = '~/.files/vendor/matugen-themes/templates/matugen.obt'
 output_path = '~/.cache/matugen/obs-theme.obt'
 
 [templates.papirus-folders]
-input_path = '~/.files/resources/matugen/templates/papirus-color'
+input_path = '~/.files/vendor/matugen-themes/templates/papirus-color'
 colors_to_compare = [
     { name = "black",      color = "#4f4f4f" },
     { name = "blue",       color = "#5294e2" },
@@ -75,19 +80,13 @@ post_hook = 'nohup sudo -n papirus-folders -C {{ closest_color }} -u > /dev/null
 index = 1
 
 [templates.zen-userchrome]
-input_path = '~/.files/resources/matugen/templates/zen-userchrome.css'
+input_path = '~/.files/vendor/matugen-themes/templates/zen-userchrome.css'
 output_path = '~/.cache/matugen/zen-userChrome.css'
 
 [templates.zen-usercontent]
-input_path = '~/.files/resources/matugen/templates/zen-usercontent.css'
+input_path = '~/.files/vendor/matugen-themes/templates/zen-usercontent.css'
 output_path = '~/.cache/matugen/zen-userContent.css'
 
  [templates.firefox-website-colors]
- input_path = "~/.files/resources/matugen/templates/firefox-colors.css"
+ input_path = "~/.files/vendor/matugen-themes/templates/firefox-colors.css"
  output_path = "~/.cache/matugen/firefox-colors.css"
-
-[templates.iris]
-input_path = '~/.files/resources/matugen/templates/iris-theme.toml'
-output_path = '~/.cache/matugen/iris-theme.toml'
-post_hook = 'ln -sf ~/.cache/matugen/iris-theme.toml ~/.config/iris/theme.toml'
-

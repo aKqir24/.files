@@ -44,6 +44,7 @@ alias la='ls -A'
 alias l='ls -CF'
 alias cls='clear'
 alias src='source'
+alias npx='bunx'
 alias sudo='sudo -E'
 alias ls='ls --color=auto'
 alias dir='dir --color=auto'
@@ -51,7 +52,6 @@ alias vdir='vdir --color=auto'
 alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto' 
 alias egrep='egrep --color=auto'
-alias apt-upgrade='sudo apt upgrade'
 alias pkexec="bash $SCRIPTS_FOLDER/root_dialog.sh"
 
 # ================================================= #
@@ -60,10 +60,5 @@ alias pkexec="bash $SCRIPTS_FOLDER/root_dialog.sh"
 eval "$(starship init bash)"
 eval "$(fzf --bash)"
 
-# pnpm
-export PNPM_HOME="/home/aKqir24/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
+export PATH="$HOME/.bun/bin:$PATH"
+bash "${SCRIPTS_FOLDER}/freellmapi-LAN/init.sh"

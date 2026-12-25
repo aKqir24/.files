@@ -1,0 +1,410 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "freellmapi/auto",
+  "mcp": {
+    "openmotion": {
+      "type": "remote",
+      "url": "https://apps.open-design.ai/mcp"
+    }
+  },
+  "providers": {
+    "freellmapi": {
+      "name": "FreeLLMAPI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://10.202.235.106:3456/v1",
+        "apiKey": "{env:FREELLMAPI_API_KEY}"
+      },
+      "models": {
+        "auto": {
+          "name": "Auto (router picks the best available model)",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "fusion": {
+          "name": "Fusion (panel of models answer in parallel, a judge synthesizes one answer)",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "claude-opus-4-5": {
+          "name": "Opus slot (auto-routed to a free model)",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "claude-sonnet-4-5": {
+          "name": "Sonnet slot (auto-routed to a free model)",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "claude-haiku-4-5": {
+          "name": "Haiku slot (auto-routed to a free model)",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "dots3-note-preview": {
+          "name": "Dots3 Note Preview",
+          "limit": {
+            "context": 409600,
+            "output": 8192
+          }
+        },
+        "qwen3.8-27b": {
+          "name": "Qwen3.8 27B",
+          "limit": {
+            "context": 209600,
+            "output": 8192
+          }
+        },
+        "gpt-oss-120b": {
+          "name": "GPT Oss 120B",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "gpt-oss-20b": {
+          "name": "GPT Oss 20B",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "nemotron-3.5-super-vl": {
+          "name": "Nemotron 3.5 Super VL",
+          "limit": {
+            "context": 800000,
+            "output": 8192
+          }
+        },
+        "nemotron-3-ultra-550b": {
+          "name": "Nemotron 3 Ultra 550B",
+          "limit": {
+            "context": 800000,
+            "output": 8192
+          }
+        },
+        "qwen3.6-27b": {
+          "name": "Qwen3.6 27B",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "qwen3.5-397b": {
+          "name": "Qwen3.5 397B",
+          "limit": {
+            "context": 209715,
+            "output": 8192
+          }
+        },
+        "gemma-4-31b-heretic": {
+          "name": "Gemma 4 31B Heretic",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "kilo-auto": {
+          "name": "Kilo Auto",
+          "limit": {
+            "context": 204800,
+            "output": 8192
+          }
+        },
+        "qwen3.5-9b": {
+          "name": "Qwen3.5 9B",
+          "limit": {
+            "context": 209715,
+            "output": 8192
+          }
+        },
+        "free-router": {
+          "name": "Free Router",
+          "limit": {
+            "context": 160000,
+            "output": 8192
+          }
+        },
+        "nemotron-3.5-lightning": {
+          "name": "Nemotron 3.5 Lightning",
+          "limit": {
+            "context": 838860,
+            "output": 8192
+          }
+        },
+        "north-mini-code": {
+          "name": "North Mini Code",
+          "limit": {
+            "context": 204800,
+            "output": 8192
+          }
+        },
+        "nemotron-3-nano-omni-reasoning": {
+          "name": "Nemotron 3 Nano Omni Reasoning",
+          "limit": {
+            "context": 204800,
+            "output": 8192
+          }
+        },
+        "llama-3.3-70b": {
+          "name": "Llama 3.3 70B",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "mistral-small-3.2-24b": {
+          "name": "Mistral Small 3.2 24B",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "qwen2.5-vl-72b": {
+          "name": "Qwen2.5 VL 72B",
+          "limit": {
+            "context": 26214,
+            "output": 8192
+          }
+        },
+        "gemma-4-e4b-ultra-uncensored": {
+          "name": "Gemma 4 E4B Ultra Uncensored",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "gemma-4-e4b-uncensored-aggressive": {
+          "name": "Gemma 4 E4B Uncensored Aggressive",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "gemma-4-e4b-uncensored-hauhaucs-aggressive-q4-k-m": {
+          "name": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4 K M",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "llama-3.2-3b": {
+          "name": "Llama 3.2 3B",
+          "limit": {
+            "context": 102400,
+            "output": 8192
+          }
+        },
+        "llama-3-2-3b-instruct": {
+          "name": "Llama-3 2-3B-Instruct",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "llama-3-2-3b-instruct-q4-k-m": {
+          "name": "Llama-3 2-3B-Instruct-Q4 K M",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "qwen3-4b-nymphaea-rp-i1-q4-k-s": {
+          "name": "Qwen3-4B-Nymphaea-RP i1-Q4 K S",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "qwen3.5-0.8b": {
+          "name": "Qwen3.5 0.8B",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "qwen3guard-gen-8b": {
+          "name": "Qwen3Guard Gen 8B",
+          "limit": {
+            "context": 26214,
+            "output": 8192
+          }
+        },
+        "llama-3.2-1b-unsloth": {
+          "name": "Llama 3.2 1B Unsloth",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "llama-3-2-1b-instruct": {
+          "name": "Llama-3 2-1B-Instruct",
+          "limit": {
+            "context": 104857,
+            "output": 8192
+          }
+        },
+        "qwen3-0.6b-iq4": {
+          "name": "Qwen3 0.6B IQ4",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "qwen3guard-gen-0.6b": {
+          "name": "Qwen3Guard Gen 0.6B",
+          "limit": {
+            "context": 26214,
+            "output": 8192
+          }
+        },
+        "impish-llama-4b": {
+          "name": "Impish LLAMA 4B",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "llama-3-stheno-8b-v3.2": {
+          "name": "Llama 3 Stheno 8B v3.2",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "llama-3-super-nova-rp-8b": {
+          "name": "Llama 3 Super Nova RP 8B",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "ctx65536-magidonia-24b-heretic": {
+          "name": "[ctx:65536] Magidonia-24B-heretic-",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "behemoth-x-123b-v2-1": {
+          "name": "Behemoth-X-123B-v2 1",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "thedrummer-behemoth-128b-v3-q4-k-m": {
+          "name": "TheDrummer Behemoth-128B-v3-Q4 K M",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "cydonia-24b-v4.3": {
+          "name": "Cydonia 24B v4.3",
+          "limit": {
+            "context": 6553,
+            "output": 6553
+          }
+        },
+        "skyfall-31b-v4.2": {
+          "name": "Skyfall 31B v4.2",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "angelic-eclipse-12b": {
+          "name": "Angelic Eclipse 12B",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "forgotten-safeword-22b": {
+          "name": "Forgotten-Safeword-22B",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "impish-bloodmoon-12b": {
+          "name": "Impish Bloodmoon 12B",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "l3-8b-stheno-v3-2-q5-k-m": {
+          "name": "L3-8B-Stheno-v3 2-Q5 K M",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "mini-magnum-12b-v1.1": {
+          "name": "Mini Magnum 12B v1.1",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "mn-violet-lotus-12b-q8-0": {
+          "name": "MN-Violet-Lotus-12B Q8 0",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder-3b-instruct": {
+          "name": "Qwen2.5 Coder 3B Instruct",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "rocinante-x-12b": {
+          "name": "Rocinante-X-12B",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "thea-rp-3b-25r": {
+          "name": "thea-rp-3b-25r",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        },
+        "cerebras-gpt-111m-instruct": {
+          "name": "Cerebras GPT 111M Instruct",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        },
+        "pythia-70m-deduped": {
+          "name": "Pythia 70M Deduped",
+          "limit": {
+            "context": 3276,
+            "output": 3276
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    "@dietrichgebert/ponytail"
+  ]
+}

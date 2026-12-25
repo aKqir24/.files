@@ -1,3 +1,6 @@
 [submodule "resources/matugen-themes"]
 	path = vendor/matugen-themes
 	url = https://github.com/aKqir24/matugen-themes.git
+[submodule "scripts/freellmapi-LAN"]
+	path = scripts/freellmapi-LAN
+	url = https://gist.github.com/af3ce48e5b691fe37f5d96aa0a77f2c1.git
